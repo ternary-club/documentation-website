@@ -8,7 +8,7 @@ title: Linguagem TERRY
 A TERRY é a linguagem assembly da TAYLOR. A TERRYC monta código-fonte `.try` em programas `.ter`. A máquina
 em si (registradores, instruções, falhas, chamadas ao hospedeiro) está descrita na
 [visão geral da máquina](machine.mdx), e esta página cobre o que a TERRY acrescenta. O texto autoritativo é o
-[`terry.md`](https://github.com/ternary-club/terryc/blob/v1/spec/terry.md) do repositório da TERRYC, com uma
+[`terry.md`](https://github.com/ternary-club/terryc/blob/main/spec/terry.md) do repositório da TERRYC, com uma
 gramática executável e uma semântica de referência para os operadores.
 
 ## Estrutura do código

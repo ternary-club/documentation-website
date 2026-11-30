@@ -8,7 +8,7 @@ title: TERRY language
 TERRY is the assembly language of TAYLOR. TERRYC assembles `.try` source into `.ter` programs. The
 machine itself (registers, instructions, faults, host calls) is described in the
 [machine overview](machine.mdx), and this page covers what TERRY adds. The authoritative text is
-[`terry.md`](https://github.com/ternary-club/terryc/blob/v1/spec/terry.md) in the TERRYC repository,
+[`terry.md`](https://github.com/ternary-club/terryc/blob/main/spec/terry.md) in the TERRYC repository,
 with an executable grammar and a reference semantics for the operators.
 
 ## Source structure

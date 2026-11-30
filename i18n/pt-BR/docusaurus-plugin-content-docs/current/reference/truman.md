@@ -9,7 +9,7 @@ A TRUMAN (Ternary stRUctured prograMming lANguage) é uma linguagem estruturada 
 transforma código-fonte `.tru` em código TERRY legível e o monta com a biblioteca da TERRYC em um programa
 `.ter`. A semântica da máquina vem da [visão geral da máquina](machine.mdx) e a das expressões da
 [referência da TERRY](terry.md). Esta página cobre o que a TRUMAN acrescenta, seguindo o contrato em
-[`truman.md`](https://github.com/ternary-club/truman/blob/v1/spec/truman.md).
+[`truman.md`](https://github.com/ternary-club/truman/blob/main/spec/truman.md).
 
 ## Estrutura léxica
 

@@ -118,7 +118,7 @@ export const home: Localized<Home> = {
     },
     downloads: {
       title: 'Downloads and images',
-      intro: 'Release artifacts are published when v1 ships. Each link opens the latest release of its repository.',
+      intro: 'Each link opens the latest release of its repository, with prebuilt binaries for Linux and macOS, and for Windows for TAYLOR and TERRYC.',
       taylor: { name: 'TAYLOR', text: 'The ternary virtual processor.' },
       terryc: { name: 'TERRYC', text: 'The TERRY assembler.' },
       truman: { name: 'TRUMAN', text: 'The structured ternary language compiler.' },
@@ -209,7 +209,7 @@ export const home: Localized<Home> = {
     },
     downloads: {
       title: 'Downloads e imagens',
-      intro: 'Os artefatos são publicados quando a v1 for lançada. Cada link abre a versão mais recente do repositório.',
+      intro: 'Cada link abre a versão mais recente do repositório, com binários prontos para Linux e macOS, e também para Windows na TAYLOR e na TERRYC.',
       taylor: { name: 'TAYLOR', text: 'O processador virtual ternário.' },
       terryc: { name: 'TERRYC', text: 'O assembler da linguagem TERRY.' },
       truman: { name: 'TRUMAN', text: 'O compilador da linguagem ternária estruturada.' },
