@@ -2,7 +2,7 @@ name: Deploy
 
 on:
   push:
-    branches: [main, v1]
+    branches: [main]
     paths-ignore:
       - "*.md"
       - "e2e/**"

@@ -16,8 +16,8 @@ WebAssembly.
 
 ## Layout
 
-The build expects `taylor`, `truman` and `playground-frontend` checked out next to this repository, on their
-`v1` branches, with the playground's own siblings (`terryc`) beside them. `truman` must be built
+The build expects `taylor`, `truman` and `playground-frontend` checked out next to this repository, at their
+`v1.0.0` tags, with the playground's own siblings (`terryc`) beside them. `truman` must be built
 (`build/truman`). `TAYLOR_DIR`, `TRUMAN_DIR` and `PLAYGROUND_DIR` override the paths.
 
 | Path | Role |
@@ -66,7 +66,7 @@ page, the live demo (hello world and an edited rerun), the instruction reference
 itself, the locale switch and a phone viewport. Never run a browser headed or in a way that takes focus on
 the Mac, and close browsers when done.
 
-CI (`.github/workflows/ci.yml`) checks out `taylor`, `terryc`, `truman` and `playground-frontend` at `v1`, builds `truman`, installs zig,
+CI (`.github/workflows/ci.yml`) checks out `taylor`, `terryc`, `truman` and `playground-frontend` at `v1.0.0`, builds `truman`, installs zig,
 builds the wasm, generates, typechecks, builds and
 tests.
 
@@ -84,8 +84,7 @@ tests.
 (load the `ubuntu-apps-deploy` skill before changing any of it).
 
 - A push to `main` (`.github/workflows/deploy.yml`) builds the x86-64 image from the `Dockerfile`, pushes
-  `ghcr.io/ternary-club/documentation-website:sha-<7>` and asks the hook to deploy project `ternary-docs`. A push to `v1` builds
-  and pushes without deploying. Root Markdown and `e2e/` changes are ignored.
+  `ghcr.io/ternary-club/documentation-website:sha-<7>` and asks the hook to deploy project `ternary-docs`. Root Markdown and `e2e/` changes are ignored.
 - The image clones the sibling toolchain repositories at `TOOLCHAIN_REF`, builds the WebAssembly toolchain
   and the site, and serves it with the `Caddyfile` on port 8080, published on host port 3310.
 - `deploy.sh` pulls the tag, records it in the server `.env`, runs `docker compose up -d --wait` and prunes
@@ -95,11 +94,12 @@ tests.
 - `.github/workflows/ubuntu-apps-deploy.yml` and `.github/actions/ubuntu-apps-deploy` are this
   organization's copy of the shared deploy workflow, since organization repositories cannot call it.
 
-## Branching
+## Branching and releases
 
-All v1 work lives on the `v1` branch. Nothing merges into `main` until every Ternary Club repository's v1
-work is done. The deploy to `ternary.cdias.dev` happens only after that joint merge, as a static container
-on ubuntu-apps through GitHub Actions and the deploy hook (load the `ubuntu-apps-deploy` skill first).
+`main` is the released line. Changes land through a branch and a pull request, and CI runs on pull
+requests and on `main`. A release is a `vX.Y.Z` tag on `main`. Sibling Ternary Club repositories are
+consumed at their release tags (currently `v1.0.0`).
+A push to `main` deploys `ternary.cdias.dev` (see Deploys).
 
 ## Repository rules
 

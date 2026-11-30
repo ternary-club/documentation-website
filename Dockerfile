@@ -7,7 +7,7 @@ RUN curl -fsSLo /tmp/zig.tar.xz "https://ziglang.org/download/$ZIG_VERSION/zig-x
  && echo "$ZIG_SHA256  /tmp/zig.tar.xz" | sha256sum -c - \
  && mkdir /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1 && rm /tmp/zig.tar.xz
 ENV PATH=/opt/zig:$PATH
-ARG TOOLCHAIN_REF=v1
+ARG TOOLCHAIN_REF=v1.0.0
 ADD https://github.com/ternary-club/taylor.git#${TOOLCHAIN_REF} /src/taylor
 ADD https://github.com/ternary-club/terryc.git#${TOOLCHAIN_REF} /src/terryc
 ADD https://github.com/ternary-club/truman.git#${TOOLCHAIN_REF} /src/truman

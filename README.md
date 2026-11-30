@@ -42,6 +42,6 @@ processor and the TERRY and TRUMAN languages, and lets you run real ternary code
 
 ## Status
 
-v1 in development, on the `v1` branch.
+v1.0.0 released.
 
 Building, testing and contributing: see [AGENTS.md](AGENTS.md).
