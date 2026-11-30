@@ -9,3 +9,4 @@
 /src/toolchain
 /static/toolchain.wasm
 /static/toolchain-worker.js
+.env
