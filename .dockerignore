@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+.docusaurus
+test-results
+playwright-report
+public/toolchain.wasm
+.git

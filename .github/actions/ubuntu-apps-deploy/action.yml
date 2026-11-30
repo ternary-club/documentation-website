@@ -1,0 +1,47 @@
+name: Deploy to ubuntu-apps
+description: Asks the deploy hook on the home server to deploy a commit, then follows the deploy until it finishes.
+
+inputs:
+  project:
+    description: Project name in the hook's projects.json
+    required: true
+  secret:
+    description: The project's HMAC secret (DEPLOY_SECRET_<PROJECT> on the server)
+    required: true
+  access-client-id:
+    description: Cloudflare Access service token client id
+    required: true
+  access-client-secret:
+    description: Cloudflare Access service token client secret
+    required: true
+  url:
+    description: Deploy hook base URL
+    default: https://deploy.cdias.dev
+  sha:
+    description: Commit to deploy; its image must be tagged sha-<first 7 characters>
+    default: ${{ github.sha }}
+  token:
+    description: Token the server uses to fetch the commit and pull the image; needs contents:read and packages:read
+    default: ${{ github.token }}
+  timeout-minutes:
+    description: How long to follow the deploy before giving up
+    default: "20"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/src/client.ts"
+      env:
+        DEPLOY_URL: ${{ inputs.url }}
+        DEPLOY_PROJECT: ${{ inputs.project }}
+        DEPLOY_SECRET: ${{ inputs.secret }}
+        DEPLOY_ACCESS_CLIENT_ID: ${{ inputs.access-client-id }}
+        DEPLOY_ACCESS_CLIENT_SECRET: ${{ inputs.access-client-secret }}
+        DEPLOY_SHA: ${{ inputs.sha }}
+        DEPLOY_GITHUB_TOKEN: ${{ inputs.token }}
+        DEPLOY_ACTOR: ${{ github.actor }}
+        DEPLOY_TIMEOUT_MINUTES: ${{ inputs.timeout-minutes }}

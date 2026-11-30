@@ -78,6 +78,23 @@ tests.
 - TRUMAN output shown on the site comes from the compiler through `npm run generate`, never by hand.
 - Every page exists in English and pt-BR. Translate with the thesis's Portuguese terms where they exist.
 
+## Deploys
+
+`ternary.cdias.dev` is a static Caddy container on ubuntu-apps, deployed through GitHub Actions and the deploy hook
+(load the `ubuntu-apps-deploy` skill before changing any of it).
+
+- A push to `main` (`.github/workflows/deploy.yml`) builds the x86-64 image from the `Dockerfile`, pushes
+  `ghcr.io/ternary-club/documentation-website:sha-<7>` and asks the hook to deploy project `ternary-docs`. A push to `v1` builds
+  and pushes without deploying. Root Markdown and `e2e/` changes are ignored.
+- The image clones the sibling toolchain repositories at `TOOLCHAIN_REF`, builds the WebAssembly toolchain
+  and the site, and serves it with the `Caddyfile` on port 8080, published on host port 3310.
+- `deploy.sh` pulls the tag, records it in the server `.env`, runs `docker compose up -d --wait` and prunes
+  old images. It never builds and is safe to run by hand.
+- Roll back on the server with `IMAGE_TAG=sha-<previous> ./deploy.sh`; each deploy log names the tag it
+  replaced.
+- `.github/workflows/ubuntu-apps-deploy.yml` and `.github/actions/ubuntu-apps-deploy` are this
+  organization's copy of the shared deploy workflow, since organization repositories cannot call it.
+
 ## Branching
 
 All v1 work lives on the `v1` branch. Nothing merges into `main` until every Ternary Club repository's v1

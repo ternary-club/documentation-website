@@ -1,0 +1,23 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main, v1]
+    paths-ignore:
+      - "*.md"
+      - "e2e/**"
+  workflow_dispatch:
+
+jobs:
+  ship:
+    uses: ./.github/workflows/ubuntu-apps-deploy.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      project: ternary-docs
+      deploy: ${{ github.ref == 'refs/heads/main' }}
+    secrets:
+      DEPLOY_HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}
+      DEPLOY_ACCESS_CLIENT_ID: ${{ secrets.DEPLOY_ACCESS_CLIENT_ID }}
+      DEPLOY_ACCESS_CLIENT_SECRET: ${{ secrets.DEPLOY_ACCESS_CLIENT_SECRET }}
