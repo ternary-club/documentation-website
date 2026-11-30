@@ -101,7 +101,7 @@ export const home: Localized<Home> = {
         {
           title: 'Get the tools',
           text: 'Download taylor and terryc from the latest releases, or pull the toolchain image.',
-          command: 'docker pull ternaryclub/toolchain',
+          command: 'docker pull ghcr.io/ternary-club/toolchain',
         },
         {
           title: 'Assemble a program',
@@ -127,19 +127,19 @@ export const home: Localized<Home> = {
       imagesTitle: 'Docker images',
       images: [
         {
-          name: 'ternaryclub/toolchain',
+          name: 'ghcr.io/ternary-club/toolchain',
           text: 'The terryc and taylor command line tools.',
-          command: 'docker pull ternaryclub/toolchain',
+          command: 'docker pull ghcr.io/ternary-club/toolchain',
         },
         {
-          name: 'ternaryclub/backend',
+          name: 'ghcr.io/ternary-club/backend',
           text: 'The toolchain behind an HTTP API with strict limits.',
-          command: 'docker run -p 8080:8080 ternaryclub/backend',
+          command: 'docker run -p 8080:8080 ghcr.io/ternary-club/backend',
         },
         {
-          name: 'ternaryclub/getting-started',
+          name: 'ghcr.io/ternary-club/getting-started',
           text: 'The backend and the playground, served together and usable offline.',
-          command: 'docker run -p 8080:8080 ternaryclub/getting-started',
+          command: 'docker run -p 8080:8080 ghcr.io/ternary-club/getting-started',
         },
       ],
       playground: 'Playground',
@@ -192,7 +192,7 @@ export const home: Localized<Home> = {
         {
           title: 'Obtenha as ferramentas',
           text: 'Baixe taylor e terryc nas versões mais recentes, ou baixe a imagem toolchain.',
-          command: 'docker pull ternaryclub/toolchain',
+          command: 'docker pull ghcr.io/ternary-club/toolchain',
         },
         {
           title: 'Monte um programa',
@@ -218,19 +218,19 @@ export const home: Localized<Home> = {
       imagesTitle: 'Imagens Docker',
       images: [
         {
-          name: 'ternaryclub/toolchain',
+          name: 'ghcr.io/ternary-club/toolchain',
           text: 'As ferramentas de linha de comando terryc e taylor.',
-          command: 'docker pull ternaryclub/toolchain',
+          command: 'docker pull ghcr.io/ternary-club/toolchain',
         },
         {
-          name: 'ternaryclub/backend',
+          name: 'ghcr.io/ternary-club/backend',
           text: 'As ferramentas por trás de uma API HTTP com limites rígidos.',
-          command: 'docker run -p 8080:8080 ternaryclub/backend',
+          command: 'docker run -p 8080:8080 ghcr.io/ternary-club/backend',
         },
         {
-          name: 'ternaryclub/getting-started',
+          name: 'ghcr.io/ternary-club/getting-started',
           text: 'O backend e o playground servidos juntos, e que funcionam offline.',
-          command: 'docker run -p 8080:8080 ternaryclub/getting-started',
+          command: 'docker run -p 8080:8080 ghcr.io/ternary-club/getting-started',
         },
       ],
       playground: 'Playground',
