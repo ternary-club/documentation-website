@@ -1,0 +1,56 @@
+---
+sidebar_position: 1
+title: Seu primeiro programa
+---
+
+# Seu primeiro programa
+
+Este tutorial escreve um programa que imprime uma saudação, o monta e o executa. Você também pode colar o
+programa na [demonstração ao vivo](/#live-demo) ou no [playground](https://ternary-play.cdias.dev).
+
+## Hello, ternary world
+
+<Program name="hello" listing listingLines={8} />
+
+O arquivo tem duas áreas. Tudo antes do primeiro rótulo é a **área externa**, onde os dados são declarados.
+Tudo a partir do primeiro rótulo, aqui `Start`, é a **área interna**, onde ficam as instruções.
+
+- `tryte message[] = "Hello, ternary world!\n"` reserva um vetor de trytes e o preenche com os pontos de
+  código da string.
+- `const length = 22` dá nome a um valor. Um `const` não reserva memória e é resolvido quando o programa é
+  montado.
+- `Start` e `Loop` são rótulos. Os rótulos usam PascalCase, e `Start` é apenas um nome.
+- `3c` é um registrador: a palavra inteira da linha `c`. Os registradores estão descritos na
+  [visão geral da máquina](../reference/machine.mdx).
+- `3a = message[3c]` carrega em `3a` o tryte de índice `3c`.
+- `call 2` invoca o serviço 2 do hospedeiro, `WRITE_CHAR`, que escreve o ponto de código em `3a`. Os
+  serviços estão listados em [chamadas ao hospedeiro](../reference/host-calls.mdx).
+- `3c += 1` soma um ao índice.
+- A última instrução é um **operador quaternário**: compara `3c` com `length`, e o sinal da diferença
+  escolhe para onde ir. `< Loop` repete enquanto o índice for menor, e `: End` pega todos os outros
+  desfechos e encerra o programa.
+
+## Montar e executar
+
+```bash
+terryc hello.try -o hello.ter --listing hello.lst
+taylor run hello.ter
+```
+
+A listagem acima é o começo de `hello.lst`. Cada linha mostra um endereço em trytes, a instrução como nove
+dígitos heptavintimais (três trytes), o desmontado e a linha de origem.
+
+## Números em outras bases
+
+Os literais podem ser escritos em decimal, ternário sem sinal (`0t`), ternário balanceado (`0b`, dígitos
+`N`, `0` e `1`) e heptavintimal (`0h`). Este programa imprime cada resultado como número decimal e depois
+como trits balanceados, usando os formatos 0 e 1 de `WRITE_INT`.
+
+<Program name="arithmetic" />
+
+A primeira linha é `a * 2 + b` com `a = 0t1202` (47) e `b = -17`, que dá 77, escrito `+00--` em ternário
+balanceado. A divisão e o módulo truncam em direção a zero, então -17 / 5 é -3 e -17 % 5 é -2, e o resto tem
+o sinal do dividendo. `gosub Show` e `return` são tratados em
+[sub-rotinas e a pilha](subroutines-and-stack.mdx).
+
+Próximo: [laços e desvios](loops-and-branches.mdx).

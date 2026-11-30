@@ -1,33 +1,47 @@
-# Website
+# Ternary Club website
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+**A virtual ternary computer you can program.** The documentation, tutorials and live demo of Ternary Club.
 
-## Installation
+Live at https://ternary.cdias.dev (goes live with the v1 release).
 
-```console
-yarn install
-```
+## What it is
 
-## Local Development
+The home of the Ternary Club project, for curious developers, students and readers of the 2021 thesis
+that started it. It explains how a computer built on three-state digits works, documents the TAYLOR
+processor and the TERRY and TRUMAN languages, and lets you run real ternary code in the page.
 
-```console
-yarn start
-```
+## Features
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+**Learn**
+- A ternary primer: trits, balanced ternary, heptavintimal, three-valued logic and radix economy, with the
+  numbers stated correctly and their limits.
+- Tutorials from a first program to loops, subroutines and a structured TRUMAN program.
 
-## Build
+**Reference**
+- The TAYLOR instruction set, truth tables, faults and host calls, generated from the same definition the
+  processor executes.
+- The `.ter` file format and the TERRY and TRUMAN languages.
 
-```console
-yarn build
-```
+**Try**
+- A live demo on the home page that runs the real assembler and processor in your browser.
+- Links to downloads, Docker images and the playground.
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+**Context**
+- Thesis errata with sources, relation to prior art, the hardware track and the project's authors.
+- English and Portuguese.
 
-## Deployment
+## Parts
 
-```console
-GIT_USER=<Your GitHub username> USE_SSH=true yarn deploy
-```
+| Part | What it is |
+|---|---|
+| `docs/` and `i18n/pt-BR/` | The documentation in English and Portuguese |
+| `src/` | The home page, the live demo and the reference components |
+| `programs/` | The example programs, checked against their expected output at build time |
+| `scripts/` | Generation from TAYLOR's ISA definition and the toolchain sync |
+| `e2e/` | Headless browser tests |
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+## Status
+
+v1 in development, on the `v1` branch.
+
+Building, testing and contributing: see [AGENTS.md](AGENTS.md).

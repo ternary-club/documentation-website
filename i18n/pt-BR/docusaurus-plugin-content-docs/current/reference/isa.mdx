@@ -1,0 +1,49 @@
+---
+sidebar_position: 2
+title: Conjunto de instruções da TAYLOR
+---
+
+# Conjunto de instruções da TAYLOR
+
+A TAYLOR v1 (versão <IsaVersion /> da ISA) define <InstructionCount /> instruções. Esta página é gerada a
+partir do `isa.json` quando o site é construído, então não pode divergir do processador.
+
+Um opcode é um valor balanceado de -40 a 40 guardado nos quatro primeiros trits da palavra de instrução,
+mostrado aqui como número e como quatro trits, o mais significativo primeiro. Cada instrução tem um
+formato que define quais campos ela usa. `imm` é uma constante, uma contagem, um deslocamento ou um número
+de serviço, conforme o formato.
+
+## Instruções
+
+<InstructionTable />
+
+## Formatos
+
+<FormatTable />
+
+## Condições de desvio {#branch-conditions}
+
+`BRT` desvia quando o trit de sinal é igual ou diferente de um trit de condição. Isso cobre as seis
+relações depois de uma comparação.
+
+<ConditionTable />
+
+`BR3` recebe um imediato longo com três deslocamentos de 9 trits, um para cada sinal, e é a forma nativa do
+operador quaternário da TERRY.
+
+## Apelidos do assembler
+
+<AliasTable />
+
+## Tabelas-verdade {#truth-tables}
+
+Cada tabela dá o trit de resultado para as entradas do cabeçalho. Em uma tabela de duas entradas, a linha é
+`x` e a coluna é `y`. As tabelas de uma entrada listam o resultado para `x` igual a `-`, `0` e `+`.
+
+<TruthTables />
+
+## Nomes dos operadores
+
+`MIN`, `MAX`, `NMIN`, `NMAX` e `XOR` são os conectivos de Kleene. `SUM`, `CONS` e `ANY` são a soma, o consenso
+e o aceita-qualquer de Jones. `ISF`, `ISU` e `IST` são decodificadores, e `CLD` e `CLU` são limites. Veja a
+[lógica de três valores](../primer/logic.md) para entender o que os distingue.

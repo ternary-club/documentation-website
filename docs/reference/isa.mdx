@@ -1,0 +1,49 @@
+---
+sidebar_position: 2
+title: TAYLOR instruction set
+---
+
+# TAYLOR instruction set
+
+TAYLOR v1 (ISA version <IsaVersion />) defines <InstructionCount /> instructions. This page is generated
+from `isa.json` when the site is built, so it cannot disagree with the processor.
+
+An opcode is a balanced value from -40 to 40 held in the first four trits of the instruction word, shown
+here as a number and as four trits, most significant first. Each instruction has a format that fixes
+which fields it uses. `imm` is a constant, a count, an offset or a service number, depending on the
+format.
+
+## Instructions
+
+<InstructionTable />
+
+## Formats
+
+<FormatTable />
+
+## Branch conditions
+
+`BRT` branches when the sign trit equals or differs from a condition trit. That covers all six relations
+after a compare.
+
+<ConditionTable />
+
+`BR3` takes a long immediate that holds three 9-trit offsets, one for each sign, and is the native form
+of TERRY's quaternary operator.
+
+## Assembler aliases
+
+<AliasTable />
+
+## Truth tables {#truth-tables}
+
+Each table gives the result trit for the inputs in the header. In a two-input table the row is `x`
+and the column is `y`. One-input tables list the result for `x` equal to `-`, `0` and `+`.
+
+<TruthTables />
+
+## Operator names
+
+`MIN`, `MAX`, `NMIN`, `NMAX` and `XOR` are Kleene's connectives. `SUM`, `CONS` and `ANY` are Jones's sum,
+consensus and accept-anything. `ISF`, `ISU` and `IST` are decoders, and `CLD` and `CLU` are clamps. See
+[three-valued logic](../primer/logic.md) for what sets them apart.

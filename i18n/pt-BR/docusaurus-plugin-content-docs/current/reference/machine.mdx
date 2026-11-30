@@ -1,0 +1,87 @@
+---
+sidebar_position: 1
+title: Visão geral da máquina
+---
+
+# Visão geral da máquina
+
+Esta página resume a máquina TAYLOR v1. As fontes autoritativas são o
+[`contract.md`](https://github.com/ternary-club/taylor/blob/v1/spec/contract.md) da TAYLOR, o seu
+[`isa.json`](https://github.com/ternary-club/taylor/blob/v1/spec/isa.json) legível por máquina e o modelo
+executável em Quint. Quando a prosa e o modelo divergem, o modelo vale.
+
+## Registradores
+
+Há nove registradores gerais, chamados de **linhas** `a` a `i`, cada um com uma palavra (27 trits) de
+largura e todos zerados no início. Cada linha pode ser lida e escrita em quatro larguras, indicadas por um
+prefixo na letra da linha.
+
+| Visão | Largura | Exemplos |
+|---|---|---|
+| `1x` | tryte baixo (9 trits) | `1a`, `1b` |
+| `2x` | dois trytes baixos (18 trits) | `2a`, `2c` |
+| `3x` | a palavra inteira (27 trits) | `3a`, `3i` |
+| `9x` | um triple (81 trits), apenas `9a`, `9b`, `9c` | `9a` cobre as linhas a, b e c |
+
+Os triples `9a`, `9b` e `9c` são apelidos das linhas de a a c, de d a f e de g a i, com a linha menos
+significativa primeiro. Ler uma visão dá o valor balanceado dos seus trits. Escrever em uma visão substitui
+só os seus trits, ajustados à largura da visão, e deixa o resto da linha como está.
+
+Outros registradores: `ip`, o ponteiro de instrução, começa no ponto de entrada do programa. `sp`, o
+ponteiro de pilha, começa no topo da memória. O **status** guarda três trits, todos zero no início: o sinal
+`s`, o vai-um `c` e o overflow `v`.
+
+## Memória
+
+A memória é endereçada em trytes, de 0 a `tamanho - 1`. O tamanho padrão é <DefaultMemory /> trytes, e o
+hospedeiro pode escolher outro. Um valor de vários trytes no endereço `A` ocupa `A`, `A+1` e assim por
+diante, com o tryte menos significativo primeiro. A memória não carregada lê como zero. Uma busca,
+carga, escrita, empilhamento ou desempilhamento fora da memória causa `MEMORY`.
+
+## Palavra de instrução
+
+Uma instrução é uma palavra, opcionalmente seguida de uma palavra imediata. Os campos abaixo são posições
+de trits na palavra, contadas a partir da extremidade menos significativa.
+
+<InstructionFieldTable />
+
+Um campo de registrador guarda a linha nos seus dois primeiros trits (de `a`, que é -4, até `i`, que é +4) e a visão nos
+dois últimos (0 nenhuma, 1 tryte, 2 duplo, 3 palavra, 4 triple). Campos que uma instrução não usa devem ser
+zero. Qualquer violação causa `ILLEGAL`. As instruções e os seus formatos estão na
+[referência de instruções](isa.mdx).
+
+## Status e aritmética
+
+- `s` recebe o sinal de todo valor que uma instrução escreve em um registrador.
+- A aritmética define `v` como o sinal da parte alta descartada. `ADD`, `ADC`, `SUB`, `SBC`, `NEG`, `INC`,
+  `DEC` e `ADDI` também definem `c` como essa parte, que para elas é sempre um único trit. Toda outra
+  instrução que escreve um registrador zera `c` e `v`.
+- `CMP` e `CMPI` definem `s` como o sinal da diferença exata dos operandos nas suas próprias larguras,
+  zeram `c` e `v` e não escrevem registrador.
+- `DIV` trunca em direção a zero e `MOD` tem o sinal do dividendo. Um divisor zero causa `DIVZERO`.
+- `SHL k` multiplica por 3^k. `SHR k` descarta os `k` trits baixos, o que arredonda para o mais próximo. `k`
+  deve ficar entre 0 e 81.
+- Instruções que não escrevem registrador e não são comparações deixam o status como está.
+
+## Pilha e sub-rotinas
+
+A pilha cresce para baixo a partir do topo da memória, e o seu limite é o fim do segmento carregado mais
+alto. `PUSH` e `POP` movem tantos trytes quanto a visão do operando (1, 2, 3 ou 9). Um empilhamento abaixo
+do limite ou um desempilhamento acima do topo da memória causa `STACK`. `JSR` empilha o endereço da próxima
+instrução como uma palavra e salta, `RET` desempilha uma palavra e salta para ela, e `JR` salta para o
+valor de uma visão de palavra.
+
+## Convenção de chamada {#calling-convention}
+
+<CallingConvention />
+
+## Falhas
+
+Uma falha para a máquina com um código que todo ambiente de execução informa do mesmo modo. As falhas são
+precisas: a instrução que falhou não altera registrador, memória, `ip` nem `sp`. Uma máquina parada nunca
+mais muda. O hospedeiro define um orçamento de instruções, e iniciar um passo depois de ele se esgotar
+causa `BUDGET`.
+
+<FaultTable />
+
+`HALT` para com status de saída 0, e a chamada `EXIT` para com o status guardado em `3a`.

@@ -1,0 +1,83 @@
+---
+sidebar_position: 1
+title: Machine overview
+---
+
+# Machine overview
+
+This page summarizes the TAYLOR v1 machine. The authoritative sources are TAYLOR's
+[`contract.md`](https://github.com/ternary-club/taylor/blob/v1/spec/contract.md), its machine-readable
+[`isa.json`](https://github.com/ternary-club/taylor/blob/v1/spec/isa.json) and the executable Quint
+model. When prose and model disagree, the model wins.
+
+## Registers
+
+There are nine general registers, called **rows** `a` to `i`, each one word (27 trits) wide and all zero
+at start. Each row can be read and written at four widths, written as a prefix on the row letter.
+
+| View | Width | Examples |
+|---|---|---|
+| `1x` | low tryte (9 trits) | `1a`, `1b` |
+| `2x` | low two trytes (18 trits) | `2a`, `2c` |
+| `3x` | the whole word (27 trits) | `3a`, `3i` |
+| `9x` | a triple (81 trits), only `9a`, `9b`, `9c` | `9a` spans rows a, b and c |
+
+The triples `9a`, `9b` and `9c` alias rows a to c, d to f and g to i, least significant row first.
+Reading a view gives the balanced value of its trits. Writing a view replaces only its trits, wrapped
+to the view's width, and leaves the rest of the row unchanged.
+
+Other registers: `ip`, the instruction pointer, starts at the program's entry point. `sp`, the stack
+pointer, starts at the top of memory. The **status** holds three trits, all zero at start: the sign `s`,
+the carry `c` and the overflow `v`.
+
+## Memory
+
+Memory is addressed in trytes, from 0 to `size - 1`. The default size is <DefaultMemory /> trytes and
+the host can choose another. A multi-tryte value at address `A` occupies `A`, `A+1` and so on, with
+the least significant tryte first. Unloaded memory reads as zero. A fetch, load, store, push or pop
+outside memory raises `MEMORY`.
+
+## Instruction word
+
+An instruction is one word, optionally followed by one immediate word. The fields below are
+trit positions in the word, counted from the least significant end.
+
+<InstructionFieldTable />
+
+A register field holds the row in its first two trits (`a` is -4 through `i` is +4) and the view in its
+last two (0 none, 1 tryte, 2 double, 3 word, 4 triple). Fields an instruction does not use must be
+zero. Any violation raises `ILLEGAL`. The instructions and their formats are in the
+[instruction reference](isa.mdx).
+
+## Status and arithmetic
+
+- `s` is set to the sign of every value an instruction writes to a register.
+- Arithmetic sets `v` to the sign of the discarded high part. `ADD`, `ADC`, `SUB`, `SBC`, `NEG`, `INC`,
+  `DEC` and `ADDI` also set `c` to that part, which is always a single trit for them. Every other
+  instruction that writes a register clears `c` and `v`.
+- `CMP` and `CMPI` set `s` to the sign of the exact difference of their operands at their own widths,
+  clear `c` and `v`, and write no register.
+- `DIV` truncates toward zero and `MOD` has the sign of the dividend. A zero divisor raises `DIVZERO`.
+- `SHL k` multiplies by 3^k. `SHR k` drops the low `k` trits, which rounds to nearest. `k` must be 0 to 81.
+- Instructions that write no register and are not compares leave the status unchanged.
+
+## Stack and subroutines
+
+The stack grows down from the top of memory, and its limit is the end of the highest loaded segment.
+`PUSH` and `POP` move as many trytes as the operand's view (1, 2, 3 or 9). A push below the limit or a
+pop above the top of memory raises `STACK`. `JSR` pushes the address of the next instruction as a
+word and jumps, `RET` pops a word and jumps to it, and `JR` jumps to the value of a word view.
+
+## Calling convention
+
+<CallingConvention />
+
+## Faults
+
+A fault stops the machine with a code that every runtime reports the same way. Faults are precise: the
+faulting instruction changes no register, memory, `ip` or `sp`. A stopped machine never changes again.
+The host sets an instruction budget, and starting a step after it is spent raises `BUDGET`.
+
+<FaultTable />
+
+`HALT` stops with exit status 0, and the `EXIT` host call stops with the status held in `3a`.

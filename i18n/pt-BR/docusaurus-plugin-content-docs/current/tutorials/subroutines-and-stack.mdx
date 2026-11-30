@@ -1,0 +1,33 @@
+---
+sidebar_position: 3
+title: Sub-rotinas e a pilha
+---
+
+# Sub-rotinas e a pilha
+
+`gosub Rótulo` chama uma sub-rotina e `return` volta. Por baixo, `gosub` é `JSR`, que empilha o endereço da
+próxima instrução como uma palavra, e `return` é `RET`, que o desempilha.
+
+## Fatoriais por recursão
+
+<Program name="factorial" />
+
+`Factorial` segue a convenção de chamada da TAYLOR: o argumento chega em `3a` e o resultado sai em `3a`.
+
+- Se o argumento não é maior que 1, o fatorial é 1.
+- Caso contrário, a rotina **empilha** o argumento com `push 3a`, decrementa `3a`, chama a si mesma,
+  **desempilha** o argumento salvo em `3d` e multiplica.
+
+A pilha é o que faz a recursão funcionar: cada chamada ativa guarda o seu argumento salvo e o seu endereço de
+retorno, e o ponteiro de pilha volta ao ponto de partida quando a chamada retorna. A pilha cresce para baixo
+a partir do topo da memória, e faltar espaço causa a falha `STACK`.
+
+## O que uma sub-rotina pode alterar
+
+As linhas `e` e `f` são preservadas pela função chamada. As linhas de rascunho `g`, `h` e `i` são usadas pelo
+assembler para avaliar expressões, então qualquer instrução com expressão pode alterá-las. As linhas `a` a `d`
+ficam livres para argumentos e resultados. Neste programa, o laço principal guarda o contador em `3c`, que a
+sub-rotina não toca porque só mexe em `3a` e `3d`. A convenção completa está na
+[visão geral da máquina](../reference/machine.mdx#calling-convention).
+
+Próximo: [um programa TRUMAN](truman-program.mdx).

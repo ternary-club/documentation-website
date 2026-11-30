@@ -1,0 +1,34 @@
+---
+sidebar_position: 3
+title: Subroutines and the stack
+---
+
+# Subroutines and the stack
+
+`gosub Label` calls a subroutine and `return` comes back. Underneath, `gosub` is `JSR`, which pushes
+the address of the next instruction onto the stack as a word, and `return` is `RET`, which pops it.
+
+## Factorials by recursion
+
+<Program name="factorial" />
+
+`Factorial` follows the TAYLOR calling convention: the argument arrives in `3a` and the result leaves
+in `3a`.
+
+- If the argument is not above 1, the factorial is 1.
+- Otherwise the routine **pushes** its argument with `push 3a`, decrements `3a`, calls itself, **pops**
+  the saved argument into `3d` and multiplies.
+
+The stack is what makes recursion work: each active call holds its own saved argument and return
+address, and the stack pointer returns to where it started when the call returns. The stack grows down
+from the top of memory, and running out of room raises the `STACK` fault.
+
+## What a subroutine may clobber
+
+Rows `e` and `f` are callee-saved. The scratch rows `g`, `h` and `i` are used by the assembler to
+evaluate expressions, so any statement with an expression can change them. Rows `a` to `d` are free for
+arguments and results. In this program the main loop keeps its counter in `3c`, which the subroutine
+leaves alone because it only touches `3a` and `3d`. The full convention is in the
+[machine overview](../reference/machine.mdx#calling-convention).
+
+Next: [a TRUMAN program](truman-program.mdx).

@@ -1,0 +1,23 @@
+const limit = 5
+
+func square(x: word): word
+    return x * x
+end
+
+func main()
+    var total: word = 0
+    var i: word = 1
+    for i = 1 to limit do
+        print(i)
+        print_char(' ')
+        print(square(i))
+        print_char('\n')
+        total += square(i)
+    end
+    when total - 50 is
+        less: print_char('<')
+        equal: print_char('=')
+        greater: print_char('>')
+    end
+    print_char('\n')
+end

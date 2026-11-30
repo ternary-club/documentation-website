@@ -1,0 +1,36 @@
+---
+sidebar_position: 4
+title: Um programa TRUMAN
+---
+
+# Um programa TRUMAN
+
+A TRUMAN é o jeito estruturado de escrever para a TAYLOR: variáveis tipadas, funções, `if`, `while`, laços
+contados e um `when` de três vias. Este programa imprime os cinco primeiros quadrados e depois compara a
+soma deles com 50.
+
+O TERRY abaixo é a saída real do compilador da TRUMAN, gerada quando este site é construído. A construção o
+monta, o executa no processador e falha se ele não imprimir o que está mostrado.
+
+<Program name="squares" />
+
+A saída mostra os cinco quadrados e depois `>`, porque 1 + 4 + 9 + 16 + 25 é 55, que é maior que 50.
+
+## Lendo a tradução
+
+- O TERRY de cada instrução começa com um comentário `#` que cita a sua linha em TRUMAN.
+- `const limit = 5` é resolvido em tempo de compilação, então o limite do laço é o literal `5`. As
+  declarações `const` no topo do TERRY (`frame_main`, `l3_i` e assim por diante) são os tamanhos dos quadros
+  e os deslocamentos de cada variável dentro do seu quadro.
+- `func square(x: word): word` vira o rótulo `Fsquare`. O prólogo empilha `3f`, toma um quadro da pilha de
+  quadros (`truman_top`), confere com `truman_limit` e copia o argumento de `3a` para o quadro. O epílogo
+  libera o quadro e restaura `3f`. Variáveis locais e parâmetros são lidos como `word[3f + deslocamento]`.
+- `for i = 1 to limit do` vira um rótulo, um `goto` de três vias sobre `i <=> bound` que sai do laço em `>`, e
+  um `word[3f + l3_i] += 1` no rótulo do passo.
+- `print` e `print_char` viram `call 1` e `call 2`, as chamadas `WRITE_INT` e `WRITE_CHAR` ao hospedeiro, com o
+  argumento em `3a`.
+- As chamadas são avaliadas da esquerda para a direita. Um valor lido antes de uma chamada, como `total` em
+  `total += square(i)`, fica guardado em um temporário do quadro para que a chamada não o perturbe.
+- `when total - 50 is` vira um único `goto` quaternário, `< T8 == T9 > T10`, com um rótulo por braço.
+
+A convenção de chamada e o layout dos quadros estão na [referência da TRUMAN](../reference/truman.md).

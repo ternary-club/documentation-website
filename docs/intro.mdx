@@ -1,0 +1,59 @@
+---
+slug: /
+sidebar_position: 1
+title: Introduction
+---
+
+# Ternary Club
+
+Ternary Club is a virtual ternary computer you can program. Its processor, **TAYLOR**, computes in
+balanced ternary: every digit, called a trit, has three states instead of two. An assembly language,
+**TERRY**, and a structured language, **TRUMAN**, sit on top of it. Everything runs on ordinary
+binary hardware, natively or in your browser through WebAssembly.
+
+The project began as a 2021 undergraduate thesis at IESB and was redesigned for v1 around one
+machine-readable contract. The [thesis errata](project/thesis-errata.md) lists what the thesis got
+wrong, and [About](/about) credits its authors.
+
+:::note Status
+This is the documentation of **v1, which is in development**. Release artifacts and the Docker images
+are published when every repository of the project is finished.
+:::
+
+## The parts
+
+| Part | What it is |
+|---|---|
+| TAYLOR | The virtual ternary processor: a library and the `taylor` command. |
+| TERRY and TERRYC | The assembly language and its assembler. |
+| TRUMAN | A structured language that compiles to TERRY. |
+| Playground | The toolchain in your browser, with an inspector to step through programs. |
+| TERROR images | The toolchain behind an HTTP API, as Docker images. |
+| Hardware track | A planned FPGA core and a CNTFET simulation study. See [Hardware track](project/hardware.md). |
+
+## Where to start
+
+- New to the subject: read the [ternary primer](primer/numbers.md), then write your
+  [first program](tutorials/first-program.mdx).
+- Writing machine code: the [machine overview](reference/machine.mdx) and the
+  [instruction reference](reference/isa.mdx).
+- Writing assembly: the [TERRY reference](reference/terry.md).
+- Comparing with other work: [relation to prior art](project/prior-art.md).
+
+## One definition, no drift
+
+The instruction tables, operator truth tables, faults and host calls in the reference pages are
+generated at build time from TAYLOR's `isa.json`, the same definition the processor and the formal
+model are checked against. The programs in the tutorials are assembled and run through the
+WebAssembly toolchain while the site is built, and the build fails if a program does not print what
+the page says it prints.
+
+The prose descriptions of instructions, faults and host calls come from `isa.json` in English. The
+Portuguese versions live in a translation table that the build checks: it fails if an entry is
+missing, unused or out of date.
+
+## Notation
+
+Trits are written `-`, `0` and `+`. Where a numeric literal needs letters, the digit for minus one is
+written `N`. Little-endian order is used for storage, and numbers are written most significant digit
+first, as usual.

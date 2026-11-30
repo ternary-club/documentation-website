@@ -1,0 +1,56 @@
+---
+sidebar_position: 2
+title: Laços e desvios
+---
+
+# Laços e desvios
+
+A comparação ternária tem três desfechos, e a TERRY os trata como cidadãos de primeira classe. A comparação
+`a <=> b` produz o sinal da diferença exata: `-` para menor, `0` para igual e `+` para maior. Um `?` depois
+de uma condição transforma esse sinal em uma escolha.
+
+## Um laço contado
+
+Os quinze primeiros números de Fibonacci:
+
+<Program name="fibonacci" />
+
+O corpo do laço imprime `3c`, um espaço, e depois avança o par `3c`, `3d` usando `3f` como temporário e
+conta em `3e`. O desvio no final diz: enquanto `3e` for menor que `count`, volte para `Loop`, senão vá para
+`Done`. Como `:` representa todos os desfechos não listados, dois desfechos bastam para um laço. Cada
+desfecho precisa ser coberto exatamente uma vez, e `:` só pode vir por último.
+
+O mesmo desvio escrito com instruções simples é uma comparação seguida de um desvio condicional:
+
+```text
+CMPI 3e, 15
+BRT <, Loop
+```
+
+e todas as relações da TAYLOR (`<`, `=`, `>`, `>=`, `<=`, `!=`) viram um `BRT` sobre o trit de sinal. Veja a
+[referência de instruções](../reference/isa.mdx#branch-conditions).
+
+## Três saídas
+
+Quando os três desfechos levam a lugares diferentes, o operador quaternário vira uma instrução `BR3`
+nativa. Este programa imprime o sinal de cada número de uma tabela.
+
+<Program name="classify" />
+
+`goto 3a <=> 0 ? < Negative == Zero > Positive` dá um destino para cada sinal. A execução passa de
+`Positive` para `Show`, que imprime o caractere do sinal e uma quebra de linha, e depois passa ao próximo
+elemento.
+
+## Lógica trileana
+
+Como os trits também são valores de verdade, os operadores trit a trit funcionam diretamente sobre eles. Este
+programa imprime, para cada par de trits `x` e `y`, os valores de `x`, `y`, `x & y` (mínimo, AND de Kleene),
+`x | y` (máximo, OR de Kleene) e `x /% y` (consenso).
+
+<Program name="trilean" />
+
+Leia a terceira coluna junto com a tabela de [lógica de três valores](../primer/logic.md): com `x` falso, o
+AND é sempre falso, e com `x` desconhecido ele é desconhecido, a não ser que `y` seja falso. O consenso é
+`0`, a menos que os dois trits concordem.
+
+Próximo: [sub-rotinas e a pilha](subroutines-and-stack.mdx).

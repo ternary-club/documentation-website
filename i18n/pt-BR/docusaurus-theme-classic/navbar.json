@@ -1,0 +1,34 @@
+{
+  "title": {
+    "message": "Ternary Club",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Logotipo do Ternary Club",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "Documentação",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Live demo": {
+    "message": "Demonstração",
+    "description": "Navbar item with label Live demo"
+  },
+  "item.label.Playground": {
+    "message": "Playground",
+    "description": "Navbar item with label Playground"
+  },
+  "item.label.Downloads": {
+    "message": "Downloads",
+    "description": "Navbar item with label Downloads"
+  },
+  "item.label.About": {
+    "message": "Sobre",
+    "description": "Navbar item with label About"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

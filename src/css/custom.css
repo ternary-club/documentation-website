@@ -1,56 +1,53 @@
-/* stylelint-disable docusaurus/copyright-header */
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import '@fontsource/lobster/400.css';
 
-/* You can override the default Infima variables here. */
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Lobster&display=swap');
 :root {
-  --ifm-color-primary: #FA75A3;
-  --ifm-color-primary-dark: #A34768;
-  --ifm-color-primary-darker: #6D3B4D;
-  --ifm-color-primary-darkest: #4F3D43;
-  --ifm-color-primary-light: #FCB8D0;
-  --ifm-color-primary-lighter: #FEC5DD;
-  --ifm-color-primary-lightest: #FEDCE8;
+  --ifm-color-primary: #c43d74;
+  --ifm-color-primary-dark: #b0376a;
+  --ifm-color-primary-darker: #a53464;
+  --ifm-color-primary-darkest: #872b52;
+  --ifm-color-primary-light: #d04b81;
+  --ifm-color-primary-lighter: #d45a8b;
+  --ifm-color-primary-lightest: #de82a8;
   --ifm-code-font-size: 95%;
+  --ternary-brand: #fa75a3;
+  --ternary-muted: #6b6b6b;
 }
 
-.docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.1);
-  display: block;
-  margin: 0 calc(-1 * var(--ifm-pre-padding));
-  padding: 0 var(--ifm-pre-padding);
-}
-
-html[data-theme='dark'] .docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.3);
+[data-theme='dark'] {
+  --ifm-color-primary: #fa75a3;
+  --ifm-color-primary-dark: #f95790;
+  --ifm-color-primary-darker: #f94887;
+  --ifm-color-primary-darkest: #f5176a;
+  --ifm-color-primary-light: #fb93b6;
+  --ifm-color-primary-lighter: #fba2be;
+  --ifm-color-primary-lightest: #fcced9;
+  --ternary-muted: #a8a8a8;
 }
 
 .navbar__title {
   font-family: 'Lobster', cursive;
-  color: var(--ifm-color-primary);
-  font-size: 24px;
+  color: var(--ternary-brand);
+  font-size: 1.5rem;
+  font-weight: 400;
 }
 
 .button {
   border-width: 2px;
 }
 
-.button--outline {
-  background-color: var(--ifm-color-primary-lightest);
+table {
+  display: table;
+  width: 100%;
 }
 
-.button--outline:hover {
-  background-color: var(--ifm-color-primary);
+article table,
+.markdown table {
+  display: table;
 }
 
-.button--primary:not(.button--outline):not(.no-transparent-bg):hover {
-  background-color: var(--ifm-color-primary-lightest);
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-  --ifm-button-color: var(--ifm-color-primary);
+@media (max-width: 996px) {
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
 }
-

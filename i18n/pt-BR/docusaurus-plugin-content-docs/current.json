@@ -1,0 +1,22 @@
+{
+  "version.label": {
+    "message": "Próxima",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.Ternary primer": {
+    "message": "Introdução ao ternário",
+    "description": "The label for category 'Ternary primer' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Reference": {
+    "message": "Referência",
+    "description": "The label for category 'Reference' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Tutorials": {
+    "message": "Tutoriais",
+    "description": "The label for category 'Tutorials' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Project": {
+    "message": "Projeto",
+    "description": "The label for category 'Project' in sidebar 'docs'"
+  }
+}

@@ -1,0 +1,28 @@
+const write_int = 1
+const write_char = 2
+word a = 0t1202
+word b = -17
+
+Start
+    3c = a * 2 + b
+    gosub Show
+    3c = b / 5
+    gosub Show
+    3c = b % 5
+    gosub Show
+    3c = 0bN10N1 - a
+    gosub Show
+    goto End
+
+Show
+    3a = 3c
+    3b = 0
+    call write_int
+    3a = ' '
+    call write_char
+    3a = 3c
+    3b = 1
+    call write_int
+    3a = '\n'
+    call write_char
+    return

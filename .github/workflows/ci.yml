@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [v1]
+  pull_request:
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: documentation-website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: documentation-website
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/taylor
+          ref: v1
+          path: taylor
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/terryc
+          ref: v1
+          path: terryc
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/truman
+          ref: v1
+          path: truman
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/playground-frontend
+          ref: v1
+          path: playground-frontend
+      - working-directory: ${{ github.workspace }}
+        run: |
+          cmake -S truman -B truman/build -DCMAKE_BUILD_TYPE=Release \
+            -DFETCHCONTENT_SOURCE_DIR_TAYLOR=$PWD/taylor -DFETCHCONTENT_SOURCE_DIR_TERRYC=$PWD/terryc
+          cmake --build truman/build
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: documentation-website/package-lock.json
+      - run: ./wasm/build.sh
+        working-directory: playground-frontend
+      - run: npm ci
+      - run: npm run prepare-site
+      - run: npm run typecheck
+      - run: npm run check:i18n
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

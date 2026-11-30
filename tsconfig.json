@@ -1,5 +1,13 @@
 {
-  "extends": "@tsconfig/docusaurus/tsconfig.json",
-  "include": ["src/"],
-  "strict": false
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "@docusaurus/module-type-aliases"]
+  },
+  "include": ["src", "scripts/*.mts", "plugins", "e2e", "docusaurus.config.ts", "sidebars.ts", "playwright.config.ts"],
+  "exclude": []
 }

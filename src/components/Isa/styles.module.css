@@ -1,0 +1,35 @@
+.table {
+  display: table;
+  width: 100%;
+}
+
+.truthGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+
+.truth {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 8px;
+}
+
+.truth figcaption {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.truth table {
+  display: table;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.arguments {
+  margin: 0;
+  padding-left: 1.1rem;
+}

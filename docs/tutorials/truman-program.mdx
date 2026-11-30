@@ -1,0 +1,37 @@
+---
+sidebar_position: 4
+title: A TRUMAN program
+---
+
+# A TRUMAN program
+
+TRUMAN is the structured way to write for TAYLOR: typed variables, functions, `if`, `while` and
+counted loops, plus a three-way `when`. This program prints the first five squares and then compares
+their sum with 50.
+
+The TERRY below is the real output of the TRUMAN compiler, generated when this site is built. The build
+assembles it, runs it on the processor and fails if it does not print what is shown.
+
+<Program name="squares" />
+
+The output shows the five squares, then `>`, because 1 + 4 + 9 + 16 + 25 is 55, which is greater than 50.
+
+## Reading the lowering
+
+- Every statement's TERRY starts with a `#` comment quoting its TRUMAN line.
+- `const limit = 5` is folded at compile time, so the loop bound is the literal `5`. The `const`
+  declarations at the top of the TERRY (`frame_main`, `l3_i`, and so on) are frame sizes and the offsets
+  of each variable inside its frame.
+- `func square(x: word): word` becomes the label `Fsquare`. The prologue pushes `3f`, takes a frame from
+  the frame stack (`truman_top`), checks it against `truman_limit` and copies the argument from `3a` into
+  the frame. The epilogue releases the frame and restores `3f`. Locals and parameters are read as
+  `word[3f + offset]`.
+- `for i = 1 to limit do` becomes a label, a three-way `goto` on `i <=> bound` that leaves the loop on `>`,
+  and a `word[3f + l3_i] += 1` at the step label.
+- `print` and `print_char` become `call 1` and `call 2`, the `WRITE_INT` and `WRITE_CHAR` host calls, with
+  the argument in `3a`.
+- Calls are evaluated left to right. A value read before a call, such as `total` in `total += square(i)`,
+  is parked in a frame temporary so the call cannot disturb it.
+- `when total - 50 is` becomes a single quaternary `goto`, `< T8 == T9 > T10`, with one label per arm.
+
+The calling convention and frame layout are in the [TRUMAN reference](../reference/truman.md).

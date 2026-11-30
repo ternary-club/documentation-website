@@ -1,0 +1,59 @@
+---
+slug: /
+sidebar_position: 1
+title: Introdução
+---
+
+# Ternary Club
+
+O Ternary Club é um computador ternário virtual que você pode programar. O seu processador, a
+**TAYLOR**, calcula em ternário balanceado: cada dígito, chamado de trit, tem três estados em vez de
+dois. Sobre ela ficam uma linguagem assembly, a **TERRY**, e uma linguagem estruturada, a **TRUMAN**.
+Tudo roda em hardware binário comum, nativamente ou no navegador, por meio de WebAssembly.
+
+O projeto começou como um trabalho de conclusão de curso no IESB, em 2021, e foi redesenhado para a v1
+em torno de um único contrato legível por máquina. O [errata do TCC](project/thesis-errata.md) lista o
+que o trabalho errou, e a página [Sobre](/about) credita os autores.
+
+:::note Situação
+Esta é a documentação da **v1, que está em desenvolvimento**. Os artefatos de release e as imagens
+Docker são publicados quando todos os repositórios do projeto estiverem prontos.
+:::
+
+## As partes
+
+| Parte | O que é |
+|---|---|
+| TAYLOR | O processador ternário virtual: uma biblioteca e o comando `taylor`. |
+| TERRY e TERRYC | A linguagem assembly e o seu assembler. |
+| TRUMAN | Uma linguagem estruturada que compila para TERRY. |
+| Playground | As ferramentas no navegador, com um inspetor para executar programas passo a passo. |
+| Imagens TERROR | As ferramentas atrás de uma API HTTP, como imagens Docker. |
+| Trilha de hardware | Um núcleo FPGA planejado e um estudo de simulação CNTFET. Veja [Trilha de hardware](project/hardware.md). |
+
+## Por onde começar
+
+- Se o assunto é novo: leia a [introdução ao ternário](primer/numbers.md) e escreva o seu
+  [primeiro programa](tutorials/first-program.mdx).
+- Para escrever código de máquina: a [visão geral da máquina](reference/machine.mdx) e a
+  [referência de instruções](reference/isa.mdx).
+- Para escrever assembly: a [referência da TERRY](reference/terry.md).
+- Para comparar com outros trabalhos: [relação com trabalhos anteriores](project/prior-art.md).
+
+## Uma só definição, sem divergência
+
+As tabelas de instruções, as tabelas-verdade dos operadores, as falhas e as chamadas ao hospedeiro
+das páginas de referência são geradas na hora do build a partir do `isa.json` da TAYLOR, a mesma
+definição contra a qual o processador e o modelo formal são verificados. Os programas dos tutoriais
+são montados e executados pelo toolchain em WebAssembly durante o build do site, e o build falha se um
+programa não imprimir o que a página diz que imprime.
+
+As descrições em texto das instruções, das falhas e das chamadas ao hospedeiro vêm do `isa.json` em
+inglês. As versões em português ficam em uma tabela de tradução que o build confere: o build falha se
+alguma entrada faltar, sobrar ou ficar para trás.
+
+## Notação
+
+Os trits são escritos `-`, `0` e `+`. Quando um literal numérico precisa de letras, o dígito de menos um
+é escrito `N`. O armazenamento usa a ordem little-endian, e os números são escritos com o dígito mais
+significativo primeiro, como de costume.

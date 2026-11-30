@@ -1,0 +1,31 @@
+const write_int = 1
+const write_char = 2
+
+Start
+    3c = 1
+Loop
+    3a = 3c
+    gosub Factorial
+    3b = 0
+    call write_int
+    3a = '\n'
+    call write_char
+    3c += 1
+    goto 3c <=> 8 ?
+        > End
+        : Loop
+
+Factorial
+    goto 3a <=> 1 ?
+        > Recurse
+        : One
+One
+    3a = 1
+    return
+Recurse
+    push 3a
+    3a -= 1
+    gosub Factorial
+    pop 3d
+    3a = 3a * 3d
+    return

@@ -1,0 +1,55 @@
+---
+sidebar_position: 2
+title: Loops and branches
+---
+
+# Loops and branches
+
+Ternary comparison has three outcomes, and TERRY makes all three first class. The comparison
+`a <=> b` yields the sign of the exact difference: `-` for less, `0` for equal and `+` for greater. A
+`?` after a condition turns that sign into a choice.
+
+## A counted loop
+
+The first fifteen Fibonacci numbers:
+
+<Program name="fibonacci" />
+
+The loop body prints `3c`, a space, then advances the pair `3c`, `3d` with `3f` as a temporary and
+counts in `3e`. The branch at the end reads: while `3e` is less than `count` go back to `Loop`,
+otherwise go to `Done`. Because `:` stands for every outcome not listed, two outcomes are enough for a
+loop. Each outcome must be covered exactly once, and `:` may only come last.
+
+The same branch written with plain instructions is a compare followed by a conditional branch:
+
+```text
+CMPI 3e, 15
+BRT <, Loop
+```
+
+and TAYLOR's relations (`<`, `=`, `>`, `>=`, `<=`, `!=`) all map to `BRT` on the sign trit. See the
+[instruction reference](../reference/isa.mdx#branch-conditions).
+
+## Three ways out
+
+When all three outcomes lead to different places, the quaternary operator becomes a native `BR3`
+instruction. This program prints the sign of each number in a table.
+
+<Program name="classify" />
+
+`goto 3a <=> 0 ? < Negative == Zero > Positive` names a target for each sign. Execution falls through
+`Positive` into `Show`, which prints the sign character and a newline, then moves to the next element.
+
+## Trilean logic
+
+Because trits double as truth values, the tritwise operators work directly on them. This program
+prints, for every pair of trits `x` and `y`, the values of `x`, `y`, `x & y` (minimum, Kleene AND),
+`x | y` (maximum, Kleene OR) and `x /% y` (consensus).
+
+<Program name="trilean" />
+
+Read the third column against the table in [three-valued logic](../primer/logic.md): with `x` false the
+AND is always false, and with `x` unknown it is unknown unless `y` is false. Consensus is `0` unless
+both trits agree.
+
+Next: [subroutines and the stack](subroutines-and-stack.mdx).

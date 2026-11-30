@@ -1,0 +1,36 @@
+const write_char = 2
+tryte glyphs[] = "-0+"
+
+Start
+    3d = -1
+Row
+    3e = -1
+Column
+    3c = 3d
+    gosub Trit
+    3c = 3e
+    gosub Trit
+    3c = 3d & 3e
+    gosub Trit
+    3c = 3d | 3e
+    gosub Trit
+    3c = 3d /% 3e
+    gosub Trit
+    3a = '\n'
+    call write_char
+    3e += 1
+    goto 3e <=> 1 ?
+        > Next
+        : Column
+Next
+    3d += 1
+    goto 3d <=> 1 ?
+        > End
+        : Row
+
+Trit
+    3a = glyphs[3c + 1]
+    call write_char
+    3a = ' '
+    call write_char
+    return

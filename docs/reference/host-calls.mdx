@@ -1,0 +1,42 @@
+---
+sidebar_position: 3
+title: Host calls
+---
+
+# Host calls
+
+A program talks to the outside world through `SYS n`, which calls service `n`. In TERRY it is written
+`call n`. The services are generated from `isa.json`.
+
+<HostCallTable />
+
+## Registers and errors
+
+Arguments are in `3a`, `3b` and `3c`. <HostCallRule />
+
+A host may deny a service, files typically, with error -2. Denial is never a fault.
+
+<HostErrorTable />
+
+## Characters and files
+
+Characters are Unicode scalar values held in a word. Files move one byte per tryte, with values from
+0 to 255.
+
+## Events and rendering
+
+Every `SYS` produces one event made of the service, the three argument registers, the result and the
+error. A run's observable result is its event list, how it stopped (exit status or fault code) and its
+final registers, status and chosen memory ranges. Text output is a rendering of those events, and the
+rendering is implemented once, in the shared core.
+
+`WRITE_INT` renders the value of `3a` in the format given by `3b`.
+
+| Format | Rendering |
+|---|---|
+| 0 | Decimal, with `-` for negatives. |
+| 1 | The balanced trits of the word, most significant first, using `-`, `0` and `+`, leading zeros dropped. Zero renders as `0`. |
+| 2 | The 27-trit word as nine heptavintimal digits of the biased trit pattern, in Jones's alphabet (`D` is a zero trybble). |
+
+`WRITE_CHAR` writes the code point as UTF-8. See [heptavintimal](../primer/heptavintimal.md) for the
+two readings of hept digits.

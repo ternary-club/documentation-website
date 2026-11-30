@@ -1,29 +1,21 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { useLocalized } from '../lib/locale';
+import { home } from '../content/home';
+import { Downloads, Features, GettingStarted, Hero } from '../components/Home';
+import LiveDemo from '../components/Home/LiveDemo';
 
-import {
-  HomeHeader,
-  Features,
-  LiveDemo,
-  Tutorial,
-  Downloads,
-} from '../components';
-
-const Home: React.FC = () => {
-  const { siteConfig } = useDocusaurusContext();
-
+export default function HomePage(): React.ReactElement {
+  const t = useLocalized(home);
   return (
-    <Layout title="Home" description={siteConfig.tagline}>
-      <HomeHeader />
+    <Layout title="Ternary Club" description={t.tagline}>
+      <Hero />
       <main>
         <Features />
         <LiveDemo />
-        <Tutorial />
+        <GettingStarted />
         <Downloads />
       </main>
     </Layout>
   );
-};
-
-export default Home;
+}

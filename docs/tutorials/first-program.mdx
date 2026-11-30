@@ -1,0 +1,57 @@
+---
+sidebar_position: 1
+title: Your first program
+---
+
+# Your first program
+
+This tutorial writes a program that prints a greeting, assembles it and runs it. You can also paste the
+program into the [live demo](/#live-demo) or the [playground](https://ternary-play.cdias.dev).
+
+## Hello, ternary world
+
+<Program name="hello" listing listingLines={8} />
+
+The file has two areas. Everything before the first label is the **external area**, where data is
+declared. Everything from the first label on, here `Start`, is the **internal area**, where the
+statements live.
+
+- `tryte message[] = "Hello, ternary world!\n"` reserves an array of trytes and fills it with the
+  code points of the string.
+- `const length = 22` names a value. A `const` reserves no memory and is folded when the program is
+  assembled.
+- `Start` and `Loop` are labels. Labels are PascalCase, and `Start` is only a name.
+- `3c` is a register: the whole word of row `c`. Registers are described in the
+  [machine overview](../reference/machine.mdx).
+- `3a = message[3c]` loads the tryte at index `3c` into `3a`.
+- `call 2` invokes host service 2, `WRITE_CHAR`, which writes the code point in `3a`. The services are
+  listed in [host calls](../reference/host-calls.mdx).
+- `3c += 1` adds one to the index.
+- The last statement is a **quaternary operator**: it compares `3c` with `length`, and the sign of the
+  difference picks where to go. `< Loop` repeats while the index is smaller, and `: End` takes every
+  other outcome and ends the program.
+
+## Assemble and run
+
+```bash
+terryc hello.try -o hello.ter --listing hello.lst
+taylor run hello.ter
+```
+
+The listing above is the start of `hello.lst`. Each line shows an address in trytes, the instruction as
+nine heptavintimal digits (three trytes), the disassembly and the source line it came from.
+
+## Numbers in other bases
+
+Literals can be written in decimal, unsigned ternary (`0t`), balanced ternary (`0b`, digits `N`, `0`
+and `1`) and heptavintimal (`0h`). This program prints each result as a decimal number and then as
+balanced trits, using `WRITE_INT` formats 0 and 1.
+
+<Program name="arithmetic" />
+
+The first line is `a * 2 + b` with `a = 0t1202` (47) and `b = -17`, which is 77, written `+00--` in
+balanced ternary. Division and modulo truncate toward zero, so -17 / 5 is -3 and -17 % 5 is -2, and
+the remainder has the sign of the dividend. `gosub Show` and `return` are covered in
+[subroutines and the stack](subroutines-and-stack.mdx).
+
+Next: [loops and branches](loops-and-branches.mdx).

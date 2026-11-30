@@ -1,0 +1,43 @@
+---
+sidebar_position: 3
+title: Chamadas ao hospedeiro
+---
+
+# Chamadas ao hospedeiro
+
+Um programa fala com o mundo exterior por meio de `SYS n`, que chama o serviço `n`. Na TERRY escreve-se
+`call n`. Os serviços são gerados do `isa.json`.
+
+<HostCallTable />
+
+## Registradores e erros
+
+Os argumentos ficam em `3a`, `3b` e `3c`. <HostCallRule />
+
+Um hospedeiro pode negar um serviço, tipicamente os de arquivos, com o erro -2. Negar nunca é uma falha.
+
+<HostErrorTable />
+
+## Caracteres e arquivos
+
+Os caracteres são valores escalares Unicode guardados em uma palavra. Os arquivos movem um byte por tryte,
+com valores de 0 a 255.
+
+## Eventos e renderização
+
+Cada `SYS` produz um evento composto pelo serviço, pelos três registradores de argumento, pelo resultado e
+pelo erro. O resultado observável de uma execução é a sua lista de eventos, como ela parou (status de saída
+ou código de falha) e os registradores, o status e as faixas de memória escolhidas ao final. A saída de
+texto é uma renderização desses eventos, e a renderização é implementada uma única vez, no núcleo
+compartilhado.
+
+`WRITE_INT` renderiza o valor de `3a` no formato dado por `3b`.
+
+| Formato | Renderização |
+|---|---|
+| 0 | Decimal, com `-` para negativos. |
+| 1 | Os trits balanceados da palavra, do mais significativo para o menos, usando `-`, `0` e `+`, sem zeros à esquerda. O zero é escrito `0`. |
+| 2 | A palavra de 27 trits como nove dígitos heptavintimais do padrão de trits deslocado, no alfabeto de Jones (`D` é um trybble zero). |
+
+`WRITE_CHAR` escreve o ponto de código em UTF-8. Veja o [heptavintimal](../primer/heptavintimal.md) para as
+duas leituras dos dígitos hept.
